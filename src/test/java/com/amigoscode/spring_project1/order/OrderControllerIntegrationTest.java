@@ -9,6 +9,7 @@ import com.amigoscode.spring_project1.config.TestcontainersConfiguration;
 import com.amigoscode.spring_project1.orderItem.OrderItem;
 import com.amigoscode.spring_project1.product.Product;
 import com.amigoscode.spring_project1.product.ProductRepository;
+import com.amigoscode.spring_project1.support.DatabaseCleanup;
 import com.amigoscode.spring_project1.user.CustomUserDetails;
 import com.amigoscode.spring_project1.user.Role;
 import com.amigoscode.spring_project1.user.User;
@@ -58,15 +59,12 @@ public class OrderControllerIntegrationTest {
     private CustomUserDetails userDetails;
     private User user;
     private Product product;
+    @Autowired
+    private DatabaseCleanup databaseCleanup;
 
     @BeforeEach
     void setup() {
-        orderRepository.deleteAll();
-        cartRepository.deleteAll();
-        productRepository.deleteAll();
-        categoryRepository.deleteAll();
-        userRepository.deleteAll();
-
+        databaseCleanup.clean();
         user = userRepository.save(
                 User.builder()
                         .username("joao")
