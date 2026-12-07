@@ -1,4 +1,9 @@
 package com.amigoscode.spring_project1.cart;
 
-public record QuantityRequest(int quantity) {
+import jakarta.validation.constraints.Min;
+
+public record QuantityRequest(
+        @Min(value=1, message="Quantity must be at least 1")
+                              int quantity) {
+
 }
