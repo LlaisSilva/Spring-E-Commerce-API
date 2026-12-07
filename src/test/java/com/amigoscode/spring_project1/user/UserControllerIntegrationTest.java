@@ -1,6 +1,7 @@
 package com.amigoscode.spring_project1.user;
 
 import com.amigoscode.spring_project1.config.TestcontainersConfiguration;
+import com.amigoscode.spring_project1.support.DatabaseCleanup;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,11 +32,13 @@ public class UserControllerIntegrationTest {
 
 
     private User user;
+    @Autowired
+    private DatabaseCleanup databaseCleanup;
 
 
     @BeforeEach
     void setUp(){
-        userRepository.deleteAll();
+        databaseCleanup.clean();
         user = userRepository.save(
                 User.builder()
                         .username("joao")
