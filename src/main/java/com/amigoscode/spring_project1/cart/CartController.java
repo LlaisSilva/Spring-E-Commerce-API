@@ -3,11 +3,12 @@ package com.amigoscode.spring_project1.cart;
 import com.amigoscode.spring_project1.user.CustomUserDetails;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+
 @Tag(
         name="Carts",
         description="Cart Management Endpoints"
@@ -36,7 +37,7 @@ public class CartController {
     public ResponseEntity<CartResponse> addProduct(
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @PathVariable int productId,
-            @RequestBody QuantityRequest request
+            @Valid @RequestBody QuantityRequest request
     ) {
 
         return ResponseEntity.ok(
@@ -66,7 +67,7 @@ public class CartController {
     public ResponseEntity<CartResponse> updateQuantity(
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @PathVariable int productId,
-            @RequestBody QuantityRequest request
+            @Valid @RequestBody QuantityRequest request
     ) {
 
         return ResponseEntity.ok(
