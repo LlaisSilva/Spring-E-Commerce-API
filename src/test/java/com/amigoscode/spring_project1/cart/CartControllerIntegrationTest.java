@@ -6,6 +6,7 @@ import com.amigoscode.spring_project1.category.CategoryRepository;
 import com.amigoscode.spring_project1.config.TestcontainersConfiguration;
 import com.amigoscode.spring_project1.product.Product;
 import com.amigoscode.spring_project1.product.ProductRepository;
+import com.amigoscode.spring_project1.support.DatabaseCleanup;
 import com.amigoscode.spring_project1.user.CustomUserDetails;
 import com.amigoscode.spring_project1.user.Role;
 import com.amigoscode.spring_project1.user.User;
@@ -54,14 +55,13 @@ public class CartControllerIntegrationTest {
 
     private CustomUserDetails userDetails;
     private Product product;
+    @Autowired
+    private DatabaseCleanup databaseCleanup;
 
 
     @BeforeEach
     void setup(){
-        cartRepository.deleteAll();
-        userRepository.deleteAll();
-        productRepository.deleteAll();
-        categoryRepository.deleteAll();
+        databaseCleanup.clean();
 
         User user = userRepository.save(
                 User.builder()
@@ -191,6 +191,15 @@ public class CartControllerIntegrationTest {
 
     @Test
     void shouldReturnBadRequest_whenQuantityIsInvalid() throws Exception {
+
+
+        mockMvc.perform(post("/api/v1/carts/products/" + product.getId())
+                        .with(asCurrentUser())
+                        .contentType("application/json")
+                        .content("{\"quantity\":2}"))
+                .andExpect(status().isOk());
+
+
         mockMvc.perform(patch("/api/v1/carts/products/" + product.getId())
                         .with(asCurrentUser())
                         .contentType("application/json")
