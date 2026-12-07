@@ -1,6 +1,7 @@
 package com.amigoscode.spring_project1.category;
 
 import com.amigoscode.spring_project1.config.TestcontainersConfiguration;
+import com.amigoscode.spring_project1.support.DatabaseCleanup;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,10 +28,12 @@ public class CategoryControllerIntegrationTest {
 
     @Autowired
     private CategoryRepository categoryRepository;
+    @Autowired
+    private DatabaseCleanup databaseCleanup;
 
     @BeforeEach
     void setup(){
-        categoryRepository.deleteAll();
+        databaseCleanup.clean();
         categoryRepository.save(Category.builder().name("Eletrônicos").build());
     }
 
